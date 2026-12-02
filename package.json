@@ -33,7 +33,7 @@
     "remark-frontmatter": "^5.0.0",
     "remark-rehype": "^11.1.2",
     "roughjs": "^4.6.6",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "unist-builder": "^4.0.0"
   }
 }
