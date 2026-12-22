@@ -9,7 +9,6 @@ import frontmatter from 'remark-frontmatter';
 import remark2rehype from 'remark-rehype';
 import rehype2react from 'rehype-react';
 import { load, YAML11_SCHEMA } from 'js-yaml';
-import { u } from 'unist-builder';
 
 import Code from './components/code';
 import CodeBlock from './components/codeblock';
@@ -52,7 +51,7 @@ function codeblock(state, node, file) {
       type: 'element',
       tagName: 'diagram',
       properties: {},
-      children: [u('text', svg)],
+      children: [{ type: 'text', value: svg }],
     };
     state.patch(node, result);
     return state.applyData(node, result);
@@ -70,7 +69,7 @@ function codeblock(state, node, file) {
       type: 'element',
       tagName: 'diagram',
       properties: {},
-      children: [u('text', svg)],
+      children: [{ type: 'text', value: svg }],
     };
     state.patch(node, result);
     return state.applyData(node, result);
@@ -87,7 +86,7 @@ function codeblock(state, node, file) {
     type: 'element',
     tagName: 'codeblock',
     properties: props,
-    children: [u('text', value)],
+    children: [{ type: 'text', value: value }],
   };
 
   if (node.meta) {
